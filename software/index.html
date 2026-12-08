@@ -11,7 +11,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@300;400;600&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@300;400;600&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="../assets/style.css">
@@ -24,6 +25,7 @@
             --text-secondary: #809980;
             --accent: #55a630;
             --accent-glow: #aacc00;
+            --spot-color: rgba(170, 204, 0, 0.14);
             --tech-font: 'Fira Code', 'Courier New', monospace;
         }
 
@@ -31,11 +33,29 @@
             background-color: var(--bg-primary);
         }
 
+        .bg-grid-overlay {
+            background-image:
+                linear-gradient(to right, rgba(85, 166, 48, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(85, 166, 48, 0.08) 1px, transparent 1px);
+            background-size: 52px 52px;
+        }
+
+        .bg-orb-1 {
+            background: radial-gradient(circle, rgba(0, 127, 95, 0.55) 0%, transparent 72%);
+        }
+
+        .bg-orb-2 {
+            background: radial-gradient(circle, rgba(170, 204, 0, 0.35) 0%, transparent 72%);
+        }
+
+        .bg-orb-3 {
+            background: radial-gradient(circle, rgba(85, 166, 48, 0.4) 0%, transparent 72%);
+        }
+
         .pixel-arrows {
             display: inline-flex;
             justify-content: center;
             margin-top: 4rem;
-            animation: arrow-bounce 2s infinite;
         }
 
         .pixel-arrows svg {
@@ -45,17 +65,12 @@
             filter: drop-shadow(0 0 8px var(--accent-glow));
         }
 
-        @keyframes arrow-bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(10px); }
-            60% { transform: translateY(5px); }
-        }
-
         /* Override base navigation links */
         .nav-links a:hover {
             color: var(--accent-glow);
             text-shadow: 0 0 8px rgba(85, 166, 48, 0.4);
         }
+
         .logo span {
             color: var(--accent-glow);
         }
@@ -71,7 +86,7 @@
             padding-bottom: 2rem;
             position: relative;
         }
-        
+
         .software-hero-content {
             max-width: 900px;
             margin: 0 auto;
@@ -107,7 +122,7 @@
             align-items: center;
             flex-wrap: wrap;
         }
-        
+
         .primary-cta {
             background: transparent;
             color: var(--accent-glow);
@@ -123,12 +138,17 @@
             gap: 0.5rem;
             position: relative;
             overflow: hidden;
+            z-index: 1;
+            isolation: isolate;
         }
 
         .primary-cta::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background: var(--accent-glow);
             z-index: -1;
             transform: scaleX(0);
@@ -156,7 +176,7 @@
             align-items: center;
             gap: 0.5rem;
         }
-        
+
         .secondary-cta:hover {
             color: var(--accent-glow);
         }
@@ -166,43 +186,60 @@
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 1.5rem;
             margin-top: 3rem;
+            perspective: 1000px;
         }
 
         .capability-card {
             padding: 2rem;
-            background: rgba(0, 127, 95, 0.03);
+            background:
+                radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%),
+                    var(--spot-bg, transparent),
+                    transparent 72%),
+                rgba(0, 127, 95, 0.03);
             border: 1px solid rgba(0, 127, 95, 0.2);
             border-radius: 4px;
             transition: var(--transition);
             position: relative;
+            transform-style: preserve-3d;
         }
 
         .capability-card::before {
             content: '';
             position: absolute;
-            top: -1px; left: -1px;
-            width: 10px; height: 10px;
+            top: -1px;
+            left: -1px;
+            width: 10px;
+            height: 10px;
             border-top: 2px solid var(--accent);
             border-left: 2px solid var(--accent);
-            transition: var(--transition);
+            transition: width 0.35s ease, height 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+            pointer-events: none;
         }
+
         .capability-card::after {
             content: '';
             position: absolute;
-            bottom: -1px; right: -1px;
-            width: 10px; height: 10px;
+            bottom: -1px;
+            right: -1px;
+            width: 10px;
+            height: 10px;
             border-bottom: 2px solid var(--accent);
             border-right: 2px solid var(--accent);
-            transition: var(--transition);
+            transition: width 0.35s ease, height 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+            pointer-events: none;
         }
 
         .capability-card:hover {
-            border-color: rgba(85, 166, 48, 0.4);
-            background: rgba(0, 127, 95, 0.08);
-            box-shadow: 0 0 15px rgba(0, 127, 95, 0.1);
+            --spot-bg: var(--spot-color);
+            border-color: rgba(85, 166, 48, 0.45);
+            background-color: rgba(0, 127, 95, 0.08);
+            box-shadow: 0 0 22px rgba(0, 127, 95, 0.14);
         }
-        .capability-card:hover::before, .capability-card:hover::after {
-            width: 100%; height: 100%;
+
+        .capability-card:hover::before,
+        .capability-card:hover::after {
+            width: 100%;
+            height: 100%;
             border-color: var(--accent-glow);
             opacity: 0.2;
         }
@@ -241,21 +278,47 @@
             gap: 1.5rem;
             max-width: 800px;
             margin: 0 auto;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .process-track {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(85, 166, 48, 0.15);
+            overflow: hidden;
+        }
+
+        .process-track-fill {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--accent-glow));
+            box-shadow: 0 0 10px var(--accent-glow);
+            transform-origin: top center;
+            transform: scaleY(0);
         }
 
         .process-step {
             display: flex;
             gap: 2rem;
             padding: 1.5rem 2rem;
-            background: rgba(0, 127, 95, 0.02);
+            background:
+                radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%),
+                    var(--spot-bg, transparent),
+                    transparent 72%),
+                rgba(0, 127, 95, 0.02);
             border: 1px solid rgba(0, 127, 95, 0.1);
             position: relative;
             transition: var(--transition);
         }
-        
+
         .process-step:hover {
+            --spot-bg: var(--spot-color);
             border-color: var(--accent);
-            background: rgba(0, 127, 95, 0.05);
+            background-color: rgba(0, 127, 95, 0.06);
         }
 
         .process-num {
@@ -295,33 +358,46 @@
             direction: rtl;
         }
 
-        .work-item:nth-child(even) > * {
+        .work-item:nth-child(even)>* {
             direction: ltr;
         }
 
         .work-image {
             width: 100%;
             aspect-ratio: 4/3;
-            background: #020502;
+            background:
+                radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%),
+                    var(--spot-bg, transparent),
+                    transparent 72%),
+                #020502;
             border: 1px solid rgba(85, 166, 48, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             position: relative;
+            transform-style: preserve-3d;
+            transition: var(--transition);
         }
-        
+
+        .work-image:hover {
+            --spot-bg: var(--spot-color);
+            border-color: rgba(170, 204, 0, 0.45);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+        }
+
         .work-image::after {
             content: '';
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: repeating-linear-gradient(
-                0deg,
-                rgba(0, 127, 95, 0.05),
-                rgba(0, 127, 95, 0.05) 1px,
-                transparent 1px,
-                transparent 4px
-            );
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg,
+                    rgba(0, 127, 95, 0.05),
+                    rgba(0, 127, 95, 0.05) 1px,
+                    transparent 1px,
+                    transparent 4px);
             pointer-events: none;
         }
 
@@ -397,16 +473,67 @@
             max-width: 600px;
             margin: 4rem auto 0;
             text-align: left;
-            background: rgba(0, 127, 95, 0.02);
+            background:
+                radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+                    var(--spot-bg, transparent),
+                    transparent 74%),
+                rgba(0, 127, 95, 0.02);
             border: 1px solid rgba(85, 166, 48, 0.3);
             padding: 3rem;
             position: relative;
+            transition: var(--transition);
         }
-        
+
+        .enquiry-form:hover {
+            --spot-bg: var(--spot-color);
+        }
+
+        .person-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+            background:
+                radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+                    var(--spot-bg, transparent),
+                    transparent 72%),
+                rgba(0, 127, 95, 0.02);
+            border: 1px solid rgba(85, 166, 48, 0.2);
+            transition: var(--transition);
+        }
+
+        .person-card:hover {
+            --spot-bg: var(--spot-color);
+            border-color: rgba(170, 204, 0, 0.45);
+        }
+
+        .select-wrap {
+            position: relative;
+        }
+
+        .select-wrap::after {
+            content: '▾';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-glow);
+            font-family: var(--tech-font);
+            pointer-events: none;
+            transition: transform 0.25s ease;
+        }
+
+        .form-group.is-focused .select-wrap::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
         .form-group {
             margin-bottom: 1.5rem;
         }
-        
+
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
@@ -414,7 +541,7 @@
             font-size: 0.85rem;
             color: var(--accent);
         }
-        
+
         .form-control {
             width: 100%;
             background: rgba(0, 0, 0, 0.5);
@@ -424,13 +551,13 @@
             font-family: var(--tech-font);
             transition: var(--transition);
         }
-        
+
         .form-control:focus {
             outline: none;
             border-color: var(--accent-glow);
             box-shadow: 0 0 10px rgba(85, 166, 48, 0.2);
         }
-        
+
         textarea.form-control {
             min-height: 120px;
             resize: vertical;
@@ -440,40 +567,71 @@
         .cursor-blink {
             animation: blink 1s step-end infinite;
         }
+
         @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
         }
 
         @media (max-width: 900px) {
-            .work-item, .work-item:nth-child(even) {
+
+            .work-item,
+            .work-item:nth-child(even) {
                 grid-template-columns: 1fr;
                 gap: 2rem;
             }
+
             .philosophy-item {
                 grid-template-columns: 1fr;
                 gap: 1rem;
                 padding: 2rem 0;
             }
+
             .enquiry-form {
                 padding: 2rem 1.5rem;
+            }
+
+            .person-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .process-container {
+                padding-left: 1rem;
             }
         }
     </style>
 </head>
 
 <body class="no-scroll">
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- Aspect Ratio Splash Screen -->
     <div id="splash-screen">
         <div class="cinematic-bar top-bar" style="background-color: #020502;"></div>
         <div class="cinematic-bar bottom-bar" style="background-color: #020502;"></div>
         <div class="slit-text-container" style="backdrop-filter: blur(12px) brightness(0.4);">
-            <h2 class="slit-text" style="font-family: 'Fira Code', monospace; color: var(--accent);">INIT SOFTWARE_MODE<span class="cursor-blink">_</span></h2>
+            <h2 class="slit-text" style="font-family: 'Fira Code', monospace; color: var(--accent);">INIT
+                SOFTWARE_MODE<span class="cursor-blink">_</span></h2>
         </div>
     </div>
 
-    <!-- Animated background canvas -->
+    <!-- Animated background canvas & atmospheric layers -->
     <canvas id="bg-canvas"></canvas>
+    <div class="bg-atmosphere" aria-hidden="true">
+        <div class="bg-grid-overlay"></div>
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+    <div class="bg-cursor-aura" aria-hidden="true"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
 
     <nav>
         <a href="../" class="logo">M<span style="color: var(--accent-glow);">.</span></a>
@@ -484,12 +642,12 @@
                 <a href="../#repositories">Repositories</a>
                 <a href="../#contact">Contact</a>
             </div>
-            
+
             <div class="mode-toggle">
                 <a href="../index.html" class="toggle-btn">Portfolio</a>
                 <a href="#" class="toggle-btn active">Software</a>
             </div>
-            
+
             <div class="menu-toggle" id="mobile-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -501,32 +659,36 @@
     <main>
         <!-- Hero Section -->
         <section class="container software-hero reveal">
-            <div class="ambient-glow" style="width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(0, 127, 95, 0.15) 0%, rgba(2, 5, 2, 0) 70%);"></div>
+            <div class="ambient-glow"
+                style="width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(0, 127, 95, 0.15) 0%, rgba(2, 5, 2, 0) 70%);">
+            </div>
             <div class="software-hero-content">
                 <div class="descriptor">~/sys/independent-engineer --available</div>
                 <h1>DIGITAL<br>ALCHEMY</h1>
-                <p style="font-size: clamp(1.1rem, 2vw, 1.25rem); margin-bottom: 2rem; color: var(--text-secondary); font-family: var(--tech-font);">> I design and build thoughtful software for ideas, businesses and people.</p>
-                
+                <p
+                    style="font-size: clamp(1.1rem, 2vw, 1.25rem); margin-bottom: 2rem; color: var(--text-secondary); font-family: var(--tech-font);">
+                    > I design and build thoughtful software for ideas, businesses and people.</p>
+
                 <div class="cta-group">
                     <a href="#enquiry" class="primary-cta">EXECUTE START_PROJECT</a>
                     <a href="#what-i-build" class="secondary-cta">EXPLORE_MY_WORK()</a>
                 </div>
-                
+
                 <div style="text-align: center;">
                     <a href="#what-i-build" class="pixel-arrows" aria-label="Scroll down">
                         <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
                             <!-- Top chevron -->
-                            <rect x="2" y="0" width="2" height="2"/>
-                            <rect x="12" y="0" width="2" height="2"/>
-                            <rect x="4" y="2" width="2" height="2"/>
-                            <rect x="10" y="2" width="2" height="2"/>
-                            <rect x="6" y="4" width="4" height="2"/>
+                            <rect x="2" y="0" width="2" height="2" />
+                            <rect x="12" y="0" width="2" height="2" />
+                            <rect x="4" y="2" width="2" height="2" />
+                            <rect x="10" y="2" width="2" height="2" />
+                            <rect x="6" y="4" width="4" height="2" />
                             <!-- Bottom chevron -->
-                            <rect x="2" y="6" width="2" height="2"/>
-                            <rect x="12" y="6" width="2" height="2"/>
-                            <rect x="4" y="8" width="2" height="2"/>
-                            <rect x="10" y="8" width="2" height="2"/>
-                            <rect x="6" y="10" width="4" height="2"/>
+                            <rect x="2" y="6" width="2" height="2" />
+                            <rect x="12" y="6" width="2" height="2" />
+                            <rect x="4" y="8" width="2" height="2" />
+                            <rect x="10" y="8" width="2" height="2" />
+                            <rect x="6" y="10" width="4" height="2" />
                         </svg>
                     </a>
                 </div>
@@ -536,8 +698,11 @@
         <!-- WHAT I CAN BUILD -->
         <section id="what-i-build" class="container reveal">
             <h2 class="section-title">WHAT I CAN BUILD</h2>
-            <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin-bottom: 2rem; font-family: var(--tech-font);">// From simple websites to complex business applications, I build software around the problem that needs to be solved.</p>
-            
+            <p
+                style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin-bottom: 2rem; font-family: var(--tech-font);">
+                // From simple websites to complex business applications, I build software around the problem that needs
+                to be solved.</p>
+
             <div class="capabilities-grid">
                 <div class="capability-card">
                     <div class="capability-num">0x01</div>
@@ -545,40 +710,42 @@
                     <p>Custom applications designed around specific workflows.</p>
                     <div class="capability-tags">[DASHBOARDS] [PORTALS] [SAAS] [MGMT_SYSTEMS]</div>
                 </div>
-                
+
                 <div class="capability-card">
                     <div class="capability-num">0x02</div>
                     <h3>BUSINESS APPLICATIONS</h3>
                     <p>Replace spreadsheets and repetitive processes with purpose-built software.</p>
                     <div class="capability-tags">[INVENTORY] [BILLING] [CRM] [AUTOMATION]</div>
                 </div>
-                
+
                 <div class="capability-card">
                     <div class="capability-num">0x03</div>
                     <h3>APIs & BACKEND SYSTEMS</h3>
                     <p>Secure and scalable backend systems for applications and integrations.</p>
                     <div class="capability-tags">[REST_APIS] [MICROSERVICES] [DATABASES] [AUTH]</div>
                 </div>
-                
+
                 <div class="capability-card">
                     <div class="capability-num">0x04</div>
                     <h3>E-COMMERCE & WEBSITES</h3>
                     <p>From focused brand websites to complete online stores.</p>
                     <div class="capability-tags">[CORPORATE] [LANDING_PAGES] [SHOPIFY] [CUSTOM]</div>
                 </div>
-                
+
                 <div class="capability-card">
                     <div class="capability-num">0x05</div>
                     <h3>AI-POWERED APPLICATIONS</h3>
                     <p>Bring AI into practical products and workflows.</p>
                     <div class="capability-tags">[AI_ASSISTANTS] [DOC_PROCESSING] [INTELLIGENT_SEARCH]</div>
                 </div>
-                
-                <div class="capability-card" style="background: rgba(85, 166, 48, 0.05); border-color: rgba(85, 166, 48, 0.3);">
+
+                <div class="capability-card"
+                    style="background: rgba(85, 166, 48, 0.05); border-color: rgba(85, 166, 48, 0.3);">
                     <div class="capability-num" style="color: var(--text-primary);">0x06</div>
                     <h3 style="color: var(--accent-glow);">DON’T SEE WHAT YOU’RE LOOKING FOR?</h3>
                     <p>Tell me what you’re trying to build. We can figure out the right solution together.</p>
-                    <a href="#enquiry" class="secondary-cta" style="margin-top: 1rem; color: var(--accent-glow);">TELL ME ABOUT YOUR IDEA -></a>
+                    <a href="#enquiry" class="secondary-cta" style="margin-top: 1rem; color: var(--accent-glow);">TELL
+                        ME ABOUT YOUR IDEA -></a>
                 </div>
             </div>
         </section>
@@ -629,19 +796,21 @@
         <section class="container reveal">
             <h2 class="section-title">SELECTED WORK</h2>
             <div class="work-showcase">
-                
+
                 <!-- Project 1 -->
                 <div class="work-item reveal">
                     <div class="work-image">
-                        <div style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
+                        <div
+                            style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
                             {<br>&nbsp;&nbsp;"system": "SREERUDRAM",<br>&nbsp;&nbsp;"status": "online"<br>}
                         </div>
                     </div>
                     <div class="work-info">
                         <div class="work-meta">/ BUSINESS PLATFORM</div>
                         <h3 class="work-title">SreeRudram-CodeBase</h3>
-                        <p class="work-desc">A comprehensive full-stack application leveraging a robust backend paired with a dynamic frontend, built to simplify complex business workflows.</p>
-                        
+                        <p class="work-desc">A comprehensive full-stack application leveraging a robust backend paired
+                            with a dynamic frontend, built to simplify complex business workflows.</p>
+
                         <div class="work-details">
                             <div class="detail-block">
                                 <h4>Challenge</h4>
@@ -666,7 +835,8 @@
                 <!-- Project 2 -->
                 <div class="work-item reveal">
                     <div class="work-image">
-                        <div style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
+                        <div
+                            style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
                             user@host:~$ ./tracex --clean<br>
                             > scanning environment...<br>
                             > clearing footprints...
@@ -675,8 +845,9 @@
                     <div class="work-info">
                         <div class="work-meta">/ CYBERSECURITY TOOL</div>
                         <h3 class="work-title">TraceXclean</h3>
-                        <p class="work-desc">A specialized command-line system analysis and cybersecurity simulation tool built for footprint analysis and automated cleanup routines.</p>
-                        
+                        <p class="work-desc">A specialized command-line system analysis and cybersecurity simulation
+                            tool built for footprint analysis and automated cleanup routines.</p>
+
                         <div class="work-details">
                             <div class="detail-block">
                                 <h4>Challenge</h4>
@@ -701,7 +872,8 @@
                 <!-- Project 3 -->
                 <div class="work-item reveal">
                     <div class="work-image">
-                        <div style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
+                        <div
+                            style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
                             &lt;TripCalculator /&gt;<br>
                             <span style="font-size: 0.8rem; color: rgba(85, 166, 48, 0.2);">ng build --prod</span>
                         </div>
@@ -709,8 +881,9 @@
                     <div class="work-info">
                         <div class="work-meta">/ WEB UTILITY</div>
                         <h3 class="work-title">TheTripP_Angular</h3>
-                        <p class="work-desc">A lightweight, frontend-focused utility application designed as an interactive trip expense calculator.</p>
-                        
+                        <p class="work-desc">A lightweight, frontend-focused utility application designed as an
+                            interactive trip expense calculator.</p>
+
                         <div class="work-details">
                             <div class="detail-block">
                                 <h4>Challenge</h4>
@@ -763,11 +936,15 @@
 
         <!-- THE PERSON BEHIND THE CODE -->
         <section class="container reveal">
-            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 800px; margin: 0 auto; padding: 4rem 3rem; background: rgba(0, 127, 95, 0.02); border: 1px solid rgba(85, 166, 48, 0.2);">
-                <h2 style="font-size: 1.5rem; color: var(--accent); margin-bottom: 1.5rem; letter-spacing: 2px; text-transform: uppercase;">THE PERSON BEHIND THE CODE</h2>
+            <div class="person-card">
+                <h2
+                    style="font-size: 1.5rem; color: var(--accent); margin-bottom: 1.5rem; letter-spacing: 2px; text-transform: uppercase;">
+                    THE PERSON BEHIND THE CODE</h2>
                 <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Midhun Moorthiyedam</h3>
-                <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; font-weight: 300;">
-                    A software engineer with experience building web applications, backend systems, integrations and digital products, while also working in filmmaking and creative projects.
+                <p
+                    style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; font-weight: 300;">
+                    A software engineer with experience building web applications, backend systems, integrations and
+                    digital products, while also working in filmmaking and creative projects.
                 </p>
                 <a href="../" class="secondary-cta" style="border-bottom: 1px dashed var(--accent);">
                     [ MORE ABOUT ME ]
@@ -778,11 +955,18 @@
         <!-- FINAL CTA / PROJECT ENQUIRY -->
         <section id="enquiry" class="container reveal" style="padding-bottom: 6rem;">
             <div style="text-align: center;">
-                <h2 style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem;">HAVE AN IDEA?</h2>
-                <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--accent-glow); margin-bottom: 2rem; font-family: var(--tech-font);">LET’S BUILD IT.</h2>
-                <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 3rem; font-family: var(--tech-font);">You bring the problem.<br>I’ll help build the solution.</p>
-                
-                <div style="display: flex; gap: 1.5rem; justify-content: center; align-items: center; margin-bottom: 3rem; font-family: var(--tech-font);">
+                <h2
+                    style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem;">
+                    HAVE AN IDEA?</h2>
+                <h2
+                    style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--accent-glow); margin-bottom: 2rem; font-family: var(--tech-font);">
+                    LET’S BUILD IT.</h2>
+                <p
+                    style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 3rem; font-family: var(--tech-font);">
+                    You bring the problem.<br>I’ll help build the solution.</p>
+
+                <div
+                    style="display: flex; gap: 1.5rem; justify-content: center; align-items: center; margin-bottom: 3rem; font-family: var(--tech-font);">
                     <a href="mailto:midhunmoorthiyedam@gmail.com" class="secondary-cta">Email</a>
                     <span style="color: var(--accent);">//</span>
                     <a href="https://wa.me/m_dh_n.raj" target="_blank" class="secondary-cta">WhatsApp</a>
@@ -799,7 +983,7 @@
                     <input type="hidden" name="_subject" value="New Project Enquiry from Software Page">
                     <input type="hidden" name="_next" value="https://www.midhunmoorthiyedam.in/software/">
                     <input type="hidden" name="_captcha" value="false">
-                    
+
                     <div class="form-group">
                         <label>> Name</label>
                         <input type="text" class="form-control" name="name" required>
@@ -814,16 +998,23 @@
                     </div>
                     <div class="form-group">
                         <label>> Type of project</label>
-                        <select class="form-control" name="project_type" style="appearance: none;">
-                            <option value="Website" style="color: #fff; background: #020502;">Website</option>
-                            <option value="Web Application" style="color: #fff; background: #020502;">Web Application</option>
-                            <option value="Business Software" style="color: #fff; background: #020502;">Business Software</option>
-                            <option value="E-commerce" style="color: #fff; background: #020502;">E-commerce</option>
-                            <option value="API / Backend" style="color: #fff; background: #020502;">API / Backend</option>
-                            <option value="AI Application" style="color: #fff; background: #020502;">AI Application</option>
-                            <option value="Automation" style="color: #fff; background: #020502;">Automation</option>
-                            <option value="Other" style="color: #fff; background: #020502;">Other</option>
-                        </select>
+                        <div class="select-wrap">
+                            <select class="form-control" name="project_type"
+                                style="appearance: none; padding-right: 2.5rem;">
+                                <option value="Website" style="color: #fff; background: #020502;">Website</option>
+                                <option value="Web Application" style="color: #fff; background: #020502;">Web
+                                    Application</option>
+                                <option value="Business Software" style="color: #fff; background: #020502;">Business
+                                    Software</option>
+                                <option value="E-commerce" style="color: #fff; background: #020502;">E-commerce</option>
+                                <option value="API / Backend" style="color: #fff; background: #020502;">API / Backend
+                                </option>
+                                <option value="AI Application" style="color: #fff; background: #020502;">AI Application
+                                </option>
+                                <option value="Automation" style="color: #fff; background: #020502;">Automation</option>
+                                <option value="Other" style="color: #fff; background: #020502;">Other</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>> Expected timeline</label>
@@ -831,9 +1022,12 @@
                     </div>
                     <div class="form-group">
                         <label>> What are you looking to build?</label>
-                        <textarea class="form-control" name="details" placeholder="Tell me about your idea, requirements, or the problem you're trying to solve." required></textarea>
+                        <textarea class="form-control" name="details"
+                            placeholder="Tell me about your idea, requirements, or the problem you're trying to solve."
+                            required></textarea>
                     </div>
-                    <button type="submit" class="primary-cta" style="width: 100%; justify-content: center; margin-top: 1rem; cursor: pointer;">
+                    <button type="submit" class="primary-cta"
+                        style="width: 100%; justify-content: center; margin-top: 1rem; cursor: pointer;">
                         EXECUTE SEND_ENQUIRY
                     </button>
                 </form>
@@ -842,154 +1036,18 @@
 
     </main>
 
-    <footer style="text-align: center; padding: 4rem 5%; border-top: 1px dashed rgba(85, 166, 48, 0.2); font-family: var(--tech-font);">
+    <footer
+        style="text-align: center; padding: 4rem 5%; border-top: 1px dashed rgba(85, 166, 48, 0.2); font-family: var(--tech-font);">
         <p style="color: var(--text-secondary); font-size: 0.9rem;">&copy; 2026 Midhun Moorthiyedam. SYSTEM_IDLE.</p>
     </footer>
 
-    <!-- Techy Canvas Background Script -->
+    <!-- Motion Library & Animation Engine -->
+    <script src="../assets/vendor/motion.js"></script>
+    <script src="../assets/motion-engine.js"></script>
     <script>
-        const canvas = document.getElementById('bg-canvas');
-        const ctx = canvas.getContext('2d');
-        let width, height;
-
-        function init() {
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
-        }
-
-        let lastWidth = window.innerWidth;
-        window.addEventListener('resize', () => {
-            if (window.innerWidth !== lastWidth) {
-                init();
-                lastWidth = window.innerWidth;
-            }
-        });
-        init();
-
-        let time = 0;
-        const spacing = 45; // Space between dots
-
-        // The techy palette
-        const palette = ["#007f5f","#2b9348","#55a630","#80b918","#aacc00","#bfd200","#d4d700","#dddf00","#eeef20","#ffff3f"];
-
-        function draw() {
-            ctx.clearRect(0, 0, width, height);
-
-            // Draw base dark background
-            ctx.fillStyle = '#020502';
-            ctx.fillRect(0, 0, width, height);
-
-            time += 0.03; // Speed of animation
-
-            const cols = Math.ceil(width / spacing) + 2;
-            const rows = Math.ceil(height / spacing) + 2;
-
-            for (let i = -1; i < cols; i++) {
-                for (let j = -1; j < rows; j++) {
-                    let cx = i * spacing;
-                    let cy = j * spacing;
-
-                    // Techy structured movement instead of flowy floating
-                    let xOffset = Math.sin(time + cy * 0.1) * 5;
-                    let yOffset = Math.cos(time + cx * 0.1) * 5;
-
-                    let x = cx + xOffset;
-                    let y = cy + yOffset;
-
-                    // Determine wave value for color and size
-                    let waveVal = Math.sin(cx * 0.01 + time) + Math.cos(cy * 0.01 + time);
-
-                    // Matrix-like binary or dot
-                    let isDot = Math.random() > 0.95;
-
-                    let size = Math.abs(waveVal) * 1.5 + 0.8;
-                    let opacity = Math.abs(waveVal) * 0.4 + 0.05;
-
-                    // Map waveVal to palette index (0 to 9)
-                    let normalizedWave = (Math.sin(cx * 0.005 - time) + 1) / 2; // 0 to 1
-                    let colorIndex = Math.floor(normalizedWave * palette.length);
-                    if (colorIndex >= palette.length) colorIndex = palette.length - 1;
-                    if (colorIndex < 0) colorIndex = 0;
-
-                    ctx.fillStyle = palette[colorIndex];
-                    ctx.globalAlpha = opacity;
-
-                    if (isDot && Math.random() > 0.8) {
-                        // Occasionally draw a tiny binary digit or square
-                        ctx.font = "8px 'Fira Code', monospace";
-                        ctx.fillText(Math.random() > 0.5 ? "1" : "0", x, y);
-                    } else {
-                        // Draw sharp techy rects instead of circles
-                        ctx.fillRect(x - size/2, y - size/2, size, size);
-                    }
-                    ctx.globalAlpha = 1.0;
-                }
-            }
-
-            requestAnimationFrame(draw);
-        }
-
-        draw();
-
-        // Aspect Ratio Splash Screen Logic
         document.addEventListener('DOMContentLoaded', () => {
-            const splash = document.getElementById('splash-screen');
-            const body = document.body;
-
-            setTimeout(() => {
-                if (splash) splash.classList.add('open-slit');
-            }, 600);
-
-            setTimeout(() => {
-                if (splash) {
-                    splash.classList.add('reveal-all');
-                    body.classList.remove('no-scroll');
-                    setTimeout(() => {
-                        splash.remove();
-                    }, 1500);
-                }
-            }, 2500); 
-        });
-
-        // Scroll Reveal Animation
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('.reveal');
-            const revealOptions = {
-                threshold: 0.1,
-                rootMargin: "0px 0px -50px 0px"
-            };
-
-            const revealOnScroll = new IntersectionObserver(function (entries, observer) {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) {
-                        return;
-                    } else {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, revealOptions);
-
-            reveals.forEach(reveal => {
-                revealOnScroll.observe(reveal);
-            });
-
-            // Mobile Menu
-            const mobileMenu = document.getElementById('mobile-menu');
-            const navLinks = document.querySelector('.nav-links');
-            if (mobileMenu) {
-                mobileMenu.addEventListener('click', () => {
-                    navLinks.classList.toggle('active');
-                    mobileMenu.classList.toggle('active');
-                });
-                navLinks.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        navLinks.classList.remove('active');
-                        mobileMenu.classList.remove('active');
-                    });
-                });
+            if (window.initPortfolioMotion) {
+                window.initPortfolioMotion({ mode: 'software' });
             }
         });
     </script>

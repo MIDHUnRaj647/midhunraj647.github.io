@@ -18,6 +18,8 @@
 </head>
 
 <body class="no-scroll">
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- Aspect Ratio Splash Screen -->
     <div id="splash-screen">
         <div class="cinematic-bar top-bar"></div>
@@ -27,8 +29,16 @@
         </div>
     </div>
 
-    <!-- Animated background canvas -->
+    <!-- Animated background canvas & atmospheric layers -->
     <canvas id="bg-canvas"></canvas>
+    <div class="bg-atmosphere" aria-hidden="true">
+        <div class="bg-grid-overlay"></div>
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+    <div class="bg-cursor-aura" aria-hidden="true"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
 
     <nav>
         <a href="#" class="logo">M<span>.</span></a>
@@ -39,12 +49,12 @@
                 <a href="#repositories">Repositories</a>
                 <a href="#contact">Contact</a>
             </div>
-            
+
             <div class="mode-toggle">
                 <a href="#" class="toggle-btn active">Portfolio</a>
                 <a href="software/index.html" class="toggle-btn">Software</a>
             </div>
-            
+
             <div class="menu-toggle" id="mobile-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -257,14 +267,19 @@
         <!-- Software CTA -->
         <section id="build-something" class="container reveal" style="padding-bottom: 2rem;">
             <div class="glass-card" style="text-align: center; padding: 4rem 2rem;">
-                <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 1rem; letter-spacing: -1px;">LET’S BUILD SOMETHING</h2>
-                <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem; line-height: 1.8;">
+                <h2
+                    style="font-size: 2.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 1rem; letter-spacing: -1px;">
+                    LET’S BUILD SOMETHING</h2>
+                <p
+                    style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem; line-height: 1.8;">
                     Have an idea that needs to become a website, web application, business tool, or digital product?
                     Let’s turn it into something real.
                 </p>
-                <a href="software" class="project-link" style="display: inline-flex; align-items: center; gap: 0.8rem; padding: 1rem 2rem; font-size: 1.05rem; letter-spacing: 1px; text-transform: uppercase;">
+                <a href="software" class="project-link"
+                    style="display: inline-flex; align-items: center; gap: 0.8rem; padding: 1rem 2rem; font-size: 1.05rem; letter-spacing: 1px; text-transform: uppercase;">
                     EXPLORE SOFTWARE SERVICES
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -278,8 +293,10 @@
                 <!-- Email -->
                 <a href="mailto:midhunmoorthiyedam@gmail.com" class="contact-item">
                     <div class="contact-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
                             <polyline points="22,6 12,13 2,6"></polyline>
                         </svg>
                     </div>
@@ -292,8 +309,11 @@
                 <!-- WhatsApp -->
                 <a href="https://wa.me/m_dh_n.raj" target="_blank" class="contact-item">
                     <div class="contact-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                            </path>
                         </svg>
                     </div>
                     <div class="contact-info">
@@ -305,8 +325,11 @@
                 <!-- GitHub -->
                 <a href="https://github.com/MIDHUnRaj647" target="_blank" class="contact-item">
                     <div class="contact-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                            </path>
                         </svg>
                     </div>
                     <div class="contact-info">
@@ -318,7 +341,8 @@
                 <!-- Instagram -->
                 <a href="https://www.instagram.com/m_dh_n.raj/" target="_blank" class="contact-item">
                     <div class="contact-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -333,7 +357,8 @@
                 <!-- Tritote -->
                 <a href="https://www.instagram.com/tritote.in" target="_blank" class="contact-item">
                     <div class="contact-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                             <polyline points="2 17 12 22 22 17"></polyline>
                             <polyline points="2 12 12 17 22 12"></polyline>
@@ -348,8 +373,11 @@
                 <!-- YouTube -->
                 <a href="https://www.youtube.com/channel/UCVLwBT5nJyGFglHPOE1m2iw" target="_blank" class="contact-item">
                     <div class="contact-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.13 1 12 1 12s0 3.87.46 5.58a2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.87 23 12 23 12s0-3.87-.46-5.58z"></path>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.13 1 12 1 12s0 3.87.46 5.58a2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.87 23 12 23 12s0-3.87-.46-5.58z">
+                            </path>
                             <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon>
                         </svg>
                     </div>
@@ -366,144 +394,13 @@
         <p>&copy; 2026 Midhun Moorthiyedam. All rights reserved.</p>
     </footer>
 
-    <!-- Animated Dotted Waves Background Script -->
+    <!-- Motion Library & Animation Engine -->
+    <script src="assets/vendor/motion.js"></script>
+    <script src="assets/motion-engine.js"></script>
     <script>
-        const canvas = document.getElementById('bg-canvas');
-        const ctx = canvas.getContext('2d');
-        let width, height;
-
-        function init() {
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
-        }
-
-        let lastWidth = window.innerWidth;
-        window.addEventListener('resize', () => {
-            if (window.innerWidth !== lastWidth) {
-                init();
-                lastWidth = window.innerWidth;
-            }
-        });
-        init();
-
-        let time = 0;
-        const spacing = 45; // Space between dots
-
-        function draw() {
-            ctx.clearRect(0, 0, width, height);
-
-            // Draw base dark background
-            ctx.fillStyle = '#242423';
-            ctx.fillRect(0, 0, width, height);
-
-            time += 0.025; // Speed of animation
-
-            const cols = Math.ceil(width / spacing) + 2;
-            const rows = Math.ceil(height / spacing) + 2;
-
-            for (let i = -1; i < cols; i++) {
-                for (let j = -1; j < rows; j++) {
-                    let cx = i * spacing;
-                    let cy = j * spacing;
-
-                    // Add subtle floating effect based on time
-                    let xOffset = Math.sin(time + cy * 0.05) * 15;
-                    let yOffset = Math.cos(time + cx * 0.05) * 15;
-
-                    let x = cx + xOffset;
-                    let y = cy + yOffset;
-
-                    // Determine wave value for color and size
-                    let waveVal = Math.sin(cx * 0.005 + time) + Math.cos(cy * 0.005 + time);
-
-                    let size = Math.abs(waveVal) * 1.5 + 1.2; // Size pulses between 1.2 and ~2.7
-                    let opacity = Math.abs(waveVal) * 0.4 + 0.15; // Opacity between 0.15 and ~0.55
-
-                    // Assign colors from theme palette based on wave position
-                    // Palette: #cfdbd5 (greenish), #e8eddf (light), #f5cb5c (yellow)
-                    if (waveVal > 0.5) {
-                        ctx.fillStyle = `rgba(245, 203, 92, ${opacity})`; // Yellow Accent (#f5cb5c)
-                    } else if (waveVal < -0.5) {
-                        ctx.fillStyle = `rgba(232, 237, 223, ${opacity})`; // Off-white (#e8eddf)
-                    } else {
-                        ctx.fillStyle = `rgba(207, 219, 213, ${opacity})`; // Grey-green (#cfdbd5)
-                    }
-
-                    ctx.beginPath();
-                    ctx.arc(x, y, size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-
-            requestAnimationFrame(draw);
-        }
-
-        draw();
-
-        // Aspect Ratio Splash Screen Logic
         document.addEventListener('DOMContentLoaded', () => {
-            const splash = document.getElementById('splash-screen');
-            const body = document.body;
-
-            // 1. Open the slit after a small delay
-            setTimeout(() => {
-                if (splash) splash.classList.add('open-slit');
-            }, 600);
-
-            // 2. Reveal all and fade text
-            setTimeout(() => {
-                if (splash) {
-                    splash.classList.add('reveal-all');
-                    body.classList.remove('no-scroll');
-
-                    // 3. Remove from DOM completely
-                    setTimeout(() => {
-                        splash.remove();
-                    }, 1500);
-                }
-            }, 3200); // 2.6s reading time
-        });
-
-        // Scroll Reveal Animation
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('.reveal');
-
-            const revealOptions = {
-                threshold: 0.1,
-                rootMargin: "0px 0px -50px 0px"
-            };
-
-            const revealOnScroll = new IntersectionObserver(function (entries, observer) {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) {
-                        return;
-                    } else {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, revealOptions);
-
-            reveals.forEach(reveal => {
-                revealOnScroll.observe(reveal);
-            });
-
-            // Mobile Menu
-            const mobileMenu = document.getElementById('mobile-menu');
-            const navLinks = document.querySelector('.nav-links');
-            if (mobileMenu) {
-                mobileMenu.addEventListener('click', () => {
-                    navLinks.classList.toggle('active');
-                    mobileMenu.classList.toggle('active');
-                });
-                navLinks.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        navLinks.classList.remove('active');
-                        mobileMenu.classList.remove('active');
-                    });
-                });
+            if (window.initPortfolioMotion) {
+                window.initPortfolioMotion({ mode: 'portfolio' });
             }
         });
     </script>

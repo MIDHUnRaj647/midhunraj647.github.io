@@ -1,0 +1,13 @@
+{
+  "name": "midhunraj647.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio and Software Engineering showcase for Midhun Moorthiyedam, animated with Motion.",
+  "scripts": {
+    "sync:motion": "node -e \"const fs=require('fs'); fs.mkdirSync('assets/vendor',{recursive:true}); fs.copyFileSync('node_modules/motion/dist/motion.js','assets/vendor/motion.js');\"",
+    "postinstall": "npm run sync:motion"
+  },
+  "dependencies": {
+    "motion": "^15.0.2"
+  }
+}
