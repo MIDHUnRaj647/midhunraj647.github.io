@@ -605,6 +605,67 @@
         });
     }
 
+    function setupModeToggleNotification(mode, M) {
+        const { animate } = M;
+        const notifyBtns = Array.from(document.querySelectorAll(".mode-toggle .toggle-btn.toggle-notify"));
+        if (!notifyBtns.length) return;
+
+        const isSoftware = mode === "software";
+        const glowFrom = isSoftware ? "0 0 0px rgba(170, 204, 0, 0)" : "0 0 0px rgba(245, 203, 92, 0)";
+        const glowPeak = isSoftware ? "0 0 18px rgba(170, 204, 0, 0.52)" : "0 0 18px rgba(245, 203, 92, 0.58)";
+        const borderFrom = isSoftware ? "rgba(170, 204, 0, 0.25)" : "rgba(245, 203, 92, 0.3)";
+        const borderPeak = isSoftware ? "rgba(170, 204, 0, 0.85)" : "rgba(245, 203, 92, 0.9)";
+
+        notifyBtns.forEach((btn) => {
+            animate(
+                btn,
+                {
+                    boxShadow: [glowFrom, glowPeak, glowFrom],
+                    borderColor: [borderFrom, borderPeak, borderFrom]
+                },
+                { duration: 2.3, repeat: Infinity, ease: "easeInOut" }
+            );
+
+            const dot = btn.querySelector(".toggle-notify-dot");
+            if (dot) {
+                animate(
+                    dot,
+                    { scale: [1, 1.28, 1], opacity: [0.8, 1, 0.8] },
+                    { duration: 1.7, repeat: Infinity, ease: "easeInOut" }
+                );
+            }
+
+            const ring = btn.querySelector(".toggle-notify-ring");
+            if (ring) {
+                animate(
+                    ring,
+                    { scale: [1, 2.6], opacity: [0.9, 0] },
+                    { duration: 1.45, repeat: Infinity, repeatDelay: 0.9, ease: "easeOut" }
+                );
+            }
+
+            const shimmer = btn.querySelector(".toggle-shimmer");
+            if (shimmer) {
+                animate(
+                    shimmer,
+                    { x: ["-140%", "280%"], opacity: [0, 0.78, 0] },
+                    { duration: 1.15, repeat: Infinity, repeatDelay: 2.6, ease: [0.22, 1, 0.36, 1] }
+                );
+            }
+        });
+
+        return () => {
+            notifyBtns.forEach((btn) => {
+                if (btn.matches(":hover")) return;
+                animate(
+                    btn,
+                    { scale: [1, 1.07, 1] },
+                    { duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }
+                );
+            });
+        };
+    }
+
     function setupNavigation(M) {
         const { animate, hover, press, scroll, stagger } = M;
         const nav = document.querySelector("nav");
@@ -1245,6 +1306,7 @@
 
         initBackgroundMotion(mode, M);
         setupNavigation(M);
+        const pulseToggleAttention = setupModeToggleNotification(mode, M);
 
         if (mode === "software") {
             initSoftwareSections(M);
@@ -1259,6 +1321,7 @@
             } else {
                 initPortfolioHero(M);
             }
+            if (pulseToggleAttention) pulseToggleAttention();
         };
 
         runSplashSequence(mode, M, launchHero);

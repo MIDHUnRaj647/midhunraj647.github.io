@@ -441,6 +441,44 @@
             font-weight: 300;
         }
 
+        .work-link-row {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .work-access-cta {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .work-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--tech-font);
+            font-size: 0.75rem;
+            color: var(--accent-glow);
+            letter-spacing: 0.8px;
+            opacity: 0.85;
+        }
+
+        .work-live-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .work-image-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
         .philosophy-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -644,7 +682,15 @@
             </div>
 
             <div class="mode-toggle">
-                <a href="../index.html" class="toggle-btn">Portfolio</a>
+                <a href="../index.html" class="toggle-btn toggle-notify"
+                    aria-label="Switch to Art & Film Portfolio section">
+                    <span class="toggle-shimmer" aria-hidden="true"></span>
+                    <span>Portfolio</span>
+                    <span class="toggle-notify-indicator" aria-hidden="true">
+                        <span class="toggle-notify-ring"></span>
+                        <span class="toggle-notify-dot"></span>
+                    </span>
+                </a>
                 <a href="#" class="toggle-btn active">Software</a>
             </div>
 
@@ -671,368 +717,497 @@
 
                 <div class="cta-group">
                     <a href="#enquiry" class="primary-cta">EXECUTE START_PROJECT</a>
-                    <a href="#what-i-build" class="secondary-cta">EXPLORE_MY_WORK()</a>
+                    <a href="#selected-work" class="secondary-cta">EXPLORE_MY_WORK()</a>
                 </div>
 
                 <div style="text-align: center;">
-                    <a href="#what-i-build" class="pixel-arrows" aria-label="Scroll down">
-                        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Top chevron -->
-                            <rect x="2" y="0" width="2" height="2" />
-                            <rect x="12" y="0" width="2" height="2" />
-                            <rect x="4" y="2" width="2" height="2" />
-                            <rect x="10" y="2" width="2" height="2" />
-                            <rect x="6" y="4" width="4" height="2" />
-                            <!-- Bottom chevron -->
-                            <rect x="2" y="6" width="2" height="2" />
-                            <rect x="12" y="6" width="2" height="2" />
-                            <rect x="4" y="8" width="2" height="2" />
-                            <rect x="10" y="8" width="2" height="2" />
-                            <rect x="6" y="10" width="4" height="2" />
-                        </svg>
+                        <a href="#selected-work" class="pixel-arrows" aria-label="Scroll down">
+                            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Top chevron -->
+                                <rect x="2" y="0" width="2" height="2" />
+                                <rect x="12" y="0" width="2" height="2" />
+                                <rect x="4" y="2" width="2" height="2" />
+                                <rect x="10" y="2" width="2" height="2" />
+                                <rect x="6" y="4" width="4" height="2" />
+                                <!-- Bottom chevron -->
+                                <rect x="2" y="6" width="2" height="2" />
+                                <rect x="12" y="6" width="2" height="2" />
+                                <rect x="4" y="8" width="2" height="2" />
+                                <rect x="10" y="8" width="2" height="2" />
+                                <rect x="6" y="10" width="4" height="2" />
+                            </svg>
+                        </a>
+                </div>
+            </div>
+        </section>
+
+            <!-- SELECTED WORK (Live Projects First) -->
+            <section id="selected-work" class="container reveal">
+                <h2 class="section-title">LIVE &amp; SELECTED WORK</h2>
+                <div class="work-showcase">
+
+                    <!-- Project 1: Aalayam (Live) -->
+                    <div class="work-item reveal">
+                        <a href="https://aalayam.midhunmoorthiyedam.in/" target="_blank" rel="noopener noreferrer"
+                            class="work-image work-image-link" aria-label="Open Aalayam live web application">
+                            <div
+                                style="font-family: var(--tech-font); font-size: 1.25rem; color: rgba(170, 204, 0, 0.75); text-align: center; padding: 1.5rem; line-height: 1.8;">
+                                &lt;Aalayam /&gt;<br>
+                                <span style="font-size: 0.9rem; color: rgba(85, 166, 48, 0.85);">EN · മലയാളം ·
+                                    हिन्दी</span><br>
+                                <span
+                                    style="font-size: 0.75rem; color: rgba(230, 240, 230, 0.45);">aalayam.midhunmoorthiyedam.in</span>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <div class="work-meta">/ GENEALOGY &amp; FAMILY ARCHIVE APP</div>
+                            <h3 class="work-title">Aalayam — The Family Tree</h3>
+                            <p class="work-desc">A private, multilingual family tree builder and archive app supporting
+                                English, Malayalam, and Hindi. Designed to map parents, spouses, siblings, and children
+                                with
+                                profile photos and interactive branch exploration across Web, Android, and iOS.</p>
+
+                            <div class="work-details">
+                                <div class="detail-block">
+                                    <h4>Challenge</h4>
+                                    <p>Making multi-generational family mapping intuitive and private across English,
+                                        Malayalam, and Hindi scripts.</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Solution</h4>
+                                    <p>An installable PWA featuring an interactive tree canvas, member directory, and
+                                        photo
+                                        archive.</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Technology</h4>
+                                    <p>JavaScript · HTML/CSS · PWA · GSAP · i18n</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Platform</h4>
+                                    <p>Web · Android · iOS</p>
+                                </div>
+                            </div>
+
+                            <div class="work-link-row">
+                                <a href="https://aalayam.midhunmoorthiyedam.in/" target="_blank"
+                                    rel="noopener noreferrer" class="primary-cta work-access-cta">
+                                    ACCESS LIVE APP
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                                <span class="work-live-badge">LIVE PRODUCTION</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: WeddingInvitation (Live) -->
+                    <div class="work-item reveal">
+                        <a href="https://www.midhunmoorthiyedam.in/WeddingInvitation/" target="_blank"
+                            rel="noopener noreferrer" class="work-image work-image-link"
+                            aria-label="Open WeddingInvitation live website">
+                            <div
+                                style="font-family: var(--tech-font); font-size: 1.25rem; color: rgba(170, 204, 0, 0.75); text-align: center; padding: 1.5rem; line-height: 1.8;">
+                                &lt;WeddingInvitation /&gt;<br>
+                                <span style="font-size: 0.9rem; color: rgba(85, 166, 48, 0.85);">Midhun &amp;
+                                    Aswathi</span><br>
+                                <span
+                                    style="font-size: 0.75rem; color: rgba(230, 240, 230, 0.45);">midhunmoorthiyedam.in/WeddingInvitation</span>
+                            </div>
+                        </a>
+                        <div class="work-info">
+                            <div class="work-meta">/ INTERACTIVE EVENT LANDING PAGE</div>
+                            <h3 class="work-title">WeddingInvitation</h3>
+                            <p class="work-desc">A highly customized, animated event landing page built for the
+                                traditional
+                                wedding celebration of Midhun &amp; Aswathi, featuring bespoke visual choreography and
+                                responsive CSS architecture.</p>
+
+                            <div class="work-details">
+                                <div class="detail-block">
+                                    <h4>Challenge</h4>
+                                    <p>Delivering smooth atmospheric animations and editorial typography seamlessly
+                                        across
+                                        mobile and desktop guests.</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Solution</h4>
+                                    <p>A lightweight, zero-dependency front-end crafted with layered CSS animations and
+                                        custom JavaScript.</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Technology</h4>
+                                    <p>CSS · HTML · JavaScript</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>My Role</h4>
+                                    <p>UI Design · Frontend Engineering</p>
+                                </div>
+                            </div>
+
+                            <div class="work-link-row">
+                                <a href="https://www.midhunmoorthiyedam.in/WeddingInvitation/" target="_blank"
+                                    rel="noopener noreferrer" class="primary-cta work-access-cta">
+                                    ACCESS LIVE SITE
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                                <span class="work-live-badge">LIVE SITE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="work-item reveal">
+                        <div class="work-image">
+                            <div
+                                style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
+                                {<br>&nbsp;&nbsp;"system": "SREERUDRAM",<br>&nbsp;&nbsp;"status": "online"<br>}
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <div class="work-meta">/ BUSINESS PLATFORM</div>
+                            <h3 class="work-title">SreeRudram-CodeBase</h3>
+                            <p class="work-desc">A comprehensive full-stack application leveraging a robust backend
+                                paired
+                                with a dynamic frontend, built to simplify complex business workflows.</p>
+
+                            <div class="work-details">
+                                <div class="detail-block">
+                                    <h4>Challenge</h4>
+                                    <p>Modernizing legacy business processes with a scalable, type-safe architecture.
+                                    </p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Solution</h4>
+                                    <p>A secure, responsive enterprise system with unified state management.</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Technology</h4>
+                                    <p>C# · .NET · TypeScript · SQL Server</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>My Role</h4>
+                                    <p>Architecture · Full-Stack Development</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="work-item reveal">
+                        <div class="work-image">
+                            <div
+                                style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
+                                user@host:~$ ./tracex --clean<br>
+                                > scanning environment...<br>
+                                > clearing footprints...
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <div class="work-meta">/ CYBERSECURITY TOOL</div>
+                            <h3 class="work-title">TraceXclean</h3>
+                            <p class="work-desc">A specialized command-line system analysis and cybersecurity simulation
+                                tool built for footprint analysis and automated cleanup routines.</p>
+
+                            <div class="work-details">
+                                <div class="detail-block">
+                                    <h4>Challenge</h4>
+                                    <p>Automating post-exploitation Linux environment analysis.</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Solution</h4>
+                                    <p>A lightweight, efficient CLI tool using modular Python scripts.</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Technology</h4>
+                                    <p>Python · Bash · Linux Shell</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>My Role</h4>
+                                    <p>Backend Engineering · Collaboration</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="work-item reveal">
+                        <div class="work-image">
+                            <div
+                                style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
+                                &lt;TripCalculator /&gt;<br>
+                                <span style="font-size: 0.8rem; color: rgba(85, 166, 48, 0.2);">ng build --prod</span>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <div class="work-meta">/ WEB UTILITY</div>
+                            <h3 class="work-title">TheTripP_Angular</h3>
+                            <p class="work-desc">A lightweight, frontend-focused utility application designed as an
+                                interactive trip expense calculator.</p>
+
+                            <div class="work-details">
+                                <div class="detail-block">
+                                    <h4>Challenge</h4>
+                                    <p>Creating a seamless, intuitive UX for managing shared expenses.</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Solution</h4>
+                                    <p>A responsive single-page application built on Angular with dynamic bindings.</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>Technology</h4>
+                                    <p>Angular · TypeScript · CSS</p>
+                                </div>
+                                <div class="detail-block">
+                                    <h4>My Role</h4>
+                                    <p>Frontend Architecture · UI/UX</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHAT I CAN BUILD -->
+            <section id="what-i-build" class="container reveal">
+                <h2 class="section-title">WHAT I CAN BUILD</h2>
+                <p
+                    style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin-bottom: 2rem; font-family: var(--tech-font);">
+                    // From simple websites to complex business applications, I build software around the problem that
+                    needs
+                    to be solved.</p>
+
+                <div class="capabilities-grid">
+                    <div class="capability-card">
+                        <div class="capability-num">0x01</div>
+                        <h3>WEB APPLICATIONS</h3>
+                        <p>Custom applications designed around specific workflows.</p>
+                        <div class="capability-tags">[DASHBOARDS] [PORTALS] [SAAS] [MGMT_SYSTEMS]</div>
+                    </div>
+
+                    <div class="capability-card">
+                        <div class="capability-num">0x02</div>
+                        <h3>BUSINESS APPLICATIONS</h3>
+                        <p>Replace spreadsheets and repetitive processes with purpose-built software.</p>
+                        <div class="capability-tags">[INVENTORY] [BILLING] [CRM] [AUTOMATION]</div>
+                    </div>
+
+                    <div class="capability-card">
+                        <div class="capability-num">0x03</div>
+                        <h3>APIs & BACKEND SYSTEMS</h3>
+                        <p>Secure and scalable backend systems for applications and integrations.</p>
+                        <div class="capability-tags">[REST_APIS] [MICROSERVICES] [DATABASES] [AUTH]</div>
+                    </div>
+
+                    <div class="capability-card">
+                        <div class="capability-num">0x04</div>
+                        <h3>E-COMMERCE & WEBSITES</h3>
+                        <p>From focused brand websites to complete online stores.</p>
+                        <div class="capability-tags">[CORPORATE] [LANDING_PAGES] [SHOPIFY] [CUSTOM]</div>
+                    </div>
+
+                    <div class="capability-card">
+                        <div class="capability-num">0x05</div>
+                        <h3>AI-POWERED APPLICATIONS</h3>
+                        <p>Bring AI into practical products and workflows.</p>
+                        <div class="capability-tags">[AI_ASSISTANTS] [DOC_PROCESSING] [INTELLIGENT_SEARCH]</div>
+                    </div>
+
+                    <div class="capability-card"
+                        style="background: rgba(85, 166, 48, 0.05); border-color: rgba(85, 166, 48, 0.3);">
+                        <div class="capability-num" style="color: var(--text-primary);">0x06</div>
+                        <h3 style="color: var(--accent-glow);">DON’T SEE WHAT YOU’RE LOOKING FOR?</h3>
+                        <p>Tell me what you’re trying to build. We can figure out the right solution together.</p>
+                        <a href="#enquiry" class="secondary-cta"
+                            style="margin-top: 1rem; color: var(--accent-glow);">TELL
+                            ME ABOUT YOUR IDEA -></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THE PROCESS -->
+            <section class="container reveal">
+                <h2 class="section-title">PIPELINE &rarr; PRODUCT</h2>
+                <div class="process-container">
+                    <div class="process-step">
+                        <div class="process-num">01</div>
+                        <div class="process-content">
+                            <h3>DISCOVER</h3>
+                            <p>Understand the idea, problem, users and requirements.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-num">02</div>
+                        <div class="process-content">
+                            <h3>DESIGN</h3>
+                            <p>Define the experience, architecture and technology.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-num">03</div>
+                        <div class="process-content">
+                            <h3>BUILD</h3>
+                            <p>Develop, integrate, test and refine.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-num">04</div>
+                        <div class="process-content">
+                            <h3>LAUNCH</h3>
+                            <p>Deploy, monitor and hand over the product.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-num">05</div>
+                        <div class="process-content">
+                            <h3>EVOLVE</h3>
+                            <p>Improve and expand the product as it grows.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MORE THAN JUST CODE -->
+            <section class="container reveal">
+                <h2 class="section-title">MORE THAN JUST CODE</h2>
+                <div class="philosophy-grid">
+                    <div class="philosophy-item">
+                        <h3>THOUGHTFUL ARCHITECTURE</h3>
+                        <p>Built with maintainability, security and scalability in mind.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h3>CLEAN INTERFACES</h3>
+                        <p>Software should be functional and pleasant to use.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h3>CLEAR COMMUNICATION</h3>
+                        <p>You don’t need to be technical to work with me.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h3>END-TO-END DEVELOPMENT</h3>
+                        <p>From the initial idea to deployment.</p>
+                    </div>
+                    <div class="philosophy-item" style="border-bottom: none;">
+                        <h3>BUILT AROUND YOUR NEEDS</h3>
+                        <p>No unnecessary features. No one-size-fits-all solutions.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THE PERSON BEHIND THE CODE -->
+            <section class="container reveal">
+                <div class="person-card">
+                    <h2
+                        style="font-size: 1.5rem; color: var(--accent); margin-bottom: 1.5rem; letter-spacing: 2px; text-transform: uppercase;">
+                        THE PERSON BEHIND THE CODE</h2>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Midhun Moorthiyedam</h3>
+                    <p
+                        style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; font-weight: 300;">
+                        A software engineer with experience building web applications, backend systems, integrations and
+                        digital products, while also working in filmmaking and creative projects.
+                    </p>
+                    <a href="../" class="secondary-cta" style="border-bottom: 1px dashed var(--accent);">
+                        [ MORE ABOUT ME ]
                     </a>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- WHAT I CAN BUILD -->
-        <section id="what-i-build" class="container reveal">
-            <h2 class="section-title">WHAT I CAN BUILD</h2>
-            <p
-                style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin-bottom: 2rem; font-family: var(--tech-font);">
-                // From simple websites to complex business applications, I build software around the problem that needs
-                to be solved.</p>
+            <!-- FINAL CTA / PROJECT ENQUIRY -->
+            <section id="enquiry" class="container reveal" style="padding-bottom: 6rem;">
+                <div style="text-align: center;">
+                    <h2
+                        style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem;">
+                        HAVE AN IDEA?</h2>
+                    <h2
+                        style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--accent-glow); margin-bottom: 2rem; font-family: var(--tech-font);">
+                        LET’S BUILD IT.</h2>
+                    <p
+                        style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 3rem; font-family: var(--tech-font);">
+                        You bring the problem.<br>I’ll help build the solution.</p>
 
-            <div class="capabilities-grid">
-                <div class="capability-card">
-                    <div class="capability-num">0x01</div>
-                    <h3>WEB APPLICATIONS</h3>
-                    <p>Custom applications designed around specific workflows.</p>
-                    <div class="capability-tags">[DASHBOARDS] [PORTALS] [SAAS] [MGMT_SYSTEMS]</div>
-                </div>
-
-                <div class="capability-card">
-                    <div class="capability-num">0x02</div>
-                    <h3>BUSINESS APPLICATIONS</h3>
-                    <p>Replace spreadsheets and repetitive processes with purpose-built software.</p>
-                    <div class="capability-tags">[INVENTORY] [BILLING] [CRM] [AUTOMATION]</div>
-                </div>
-
-                <div class="capability-card">
-                    <div class="capability-num">0x03</div>
-                    <h3>APIs & BACKEND SYSTEMS</h3>
-                    <p>Secure and scalable backend systems for applications and integrations.</p>
-                    <div class="capability-tags">[REST_APIS] [MICROSERVICES] [DATABASES] [AUTH]</div>
-                </div>
-
-                <div class="capability-card">
-                    <div class="capability-num">0x04</div>
-                    <h3>E-COMMERCE & WEBSITES</h3>
-                    <p>From focused brand websites to complete online stores.</p>
-                    <div class="capability-tags">[CORPORATE] [LANDING_PAGES] [SHOPIFY] [CUSTOM]</div>
-                </div>
-
-                <div class="capability-card">
-                    <div class="capability-num">0x05</div>
-                    <h3>AI-POWERED APPLICATIONS</h3>
-                    <p>Bring AI into practical products and workflows.</p>
-                    <div class="capability-tags">[AI_ASSISTANTS] [DOC_PROCESSING] [INTELLIGENT_SEARCH]</div>
-                </div>
-
-                <div class="capability-card"
-                    style="background: rgba(85, 166, 48, 0.05); border-color: rgba(85, 166, 48, 0.3);">
-                    <div class="capability-num" style="color: var(--text-primary);">0x06</div>
-                    <h3 style="color: var(--accent-glow);">DON’T SEE WHAT YOU’RE LOOKING FOR?</h3>
-                    <p>Tell me what you’re trying to build. We can figure out the right solution together.</p>
-                    <a href="#enquiry" class="secondary-cta" style="margin-top: 1rem; color: var(--accent-glow);">TELL
-                        ME ABOUT YOUR IDEA -></a>
-                </div>
-            </div>
-        </section>
-
-        <!-- THE PROCESS -->
-        <section class="container reveal">
-            <h2 class="section-title">PIPELINE &rarr; PRODUCT</h2>
-            <div class="process-container">
-                <div class="process-step">
-                    <div class="process-num">01</div>
-                    <div class="process-content">
-                        <h3>DISCOVER</h3>
-                        <p>Understand the idea, problem, users and requirements.</p>
+                    <div
+                        style="display: flex; gap: 1.5rem; justify-content: center; align-items: center; margin-bottom: 3rem; font-family: var(--tech-font);">
+                        <a href="mailto:midhunmoorthiyedam@gmail.com" class="secondary-cta">Email</a>
+                        <span style="color: var(--accent);">//</span>
+                        <a href="https://wa.me/m_dh_n.raj" target="_blank" class="secondary-cta">WhatsApp</a>
+                        <span style="color: var(--accent);">//</span>
+                        <a href="https://github.com/MIDHUnRaj647" target="_blank" class="secondary-cta">GitHub</a>
                     </div>
                 </div>
-                <div class="process-step">
-                    <div class="process-num">02</div>
-                    <div class="process-content">
-                        <h3>DESIGN</h3>
-                        <p>Define the experience, architecture and technology.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="process-num">03</div>
-                    <div class="process-content">
-                        <h3>BUILD</h3>
-                        <p>Develop, integrate, test and refine.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="process-num">04</div>
-                    <div class="process-content">
-                        <h3>LAUNCH</h3>
-                        <p>Deploy, monitor and hand over the product.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="process-num">05</div>
-                    <div class="process-content">
-                        <h3>EVOLVE</h3>
-                        <p>Improve and expand the product as it grows.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- SELECTED WORK -->
-        <section class="container reveal">
-            <h2 class="section-title">SELECTED WORK</h2>
-            <div class="work-showcase">
+                <!-- Enquiry Form -->
+                <div class="enquiry-form">
+                    <!-- Using FormSubmit for forwarding emails without backend -->
+                    <form action="https://formsubmit.co/midhunmoorthiyedam@gmail.com" method="POST">
+                        <!-- Config for FormSubmit -->
+                        <input type="hidden" name="_subject" value="New Project Enquiry from Software Page">
+                        <input type="hidden" name="_next" value="https://www.midhunmoorthiyedam.in/software/">
+                        <input type="hidden" name="_captcha" value="false">
 
-                <!-- Project 1 -->
-                <div class="work-item reveal">
-                    <div class="work-image">
-                        <div
-                            style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
-                            {<br>&nbsp;&nbsp;"system": "SREERUDRAM",<br>&nbsp;&nbsp;"status": "online"<br>}
+                        <div class="form-group">
+                            <label>> Name</label>
+                            <input type="text" class="form-control" name="name" required>
                         </div>
-                    </div>
-                    <div class="work-info">
-                        <div class="work-meta">/ BUSINESS PLATFORM</div>
-                        <h3 class="work-title">SreeRudram-CodeBase</h3>
-                        <p class="work-desc">A comprehensive full-stack application leveraging a robust backend paired
-                            with a dynamic frontend, built to simplify complex business workflows.</p>
-
-                        <div class="work-details">
-                            <div class="detail-block">
-                                <h4>Challenge</h4>
-                                <p>Modernizing legacy business processes with a scalable, type-safe architecture.</p>
-                            </div>
-                            <div class="detail-block">
-                                <h4>Solution</h4>
-                                <p>A secure, responsive enterprise system with unified state management.</p>
-                            </div>
-                            <div class="detail-block">
-                                <h4>Technology</h4>
-                                <p>C# · .NET · TypeScript · SQL Server</p>
-                            </div>
-                            <div class="detail-block">
-                                <h4>My Role</h4>
-                                <p>Architecture · Full-Stack Development</p>
+                        <div class="form-group">
+                            <label>> Email</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>> Company / Organisation (optional)</label>
+                            <input type="text" class="form-control" name="company">
+                        </div>
+                        <div class="form-group">
+                            <label>> Type of project</label>
+                            <div class="select-wrap">
+                                <select class="form-control" name="project_type"
+                                    style="appearance: none; padding-right: 2.5rem;">
+                                    <option value="Website" style="color: #fff; background: #020502;">Website</option>
+                                    <option value="Web Application" style="color: #fff; background: #020502;">Web
+                                        Application</option>
+                                    <option value="Business Software" style="color: #fff; background: #020502;">Business
+                                        Software</option>
+                                    <option value="E-commerce" style="color: #fff; background: #020502;">E-commerce
+                                    </option>
+                                    <option value="API / Backend" style="color: #fff; background: #020502;">API /
+                                        Backend
+                                    </option>
+                                    <option value="AI Application" style="color: #fff; background: #020502;">AI
+                                        Application
+                                    </option>
+                                    <option value="Automation" style="color: #fff; background: #020502;">Automation
+                                    </option>
+                                    <option value="Other" style="color: #fff; background: #020502;">Other</option>
+                                </select>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="work-item reveal">
-                    <div class="work-image">
-                        <div
-                            style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
-                            user@host:~$ ./tracex --clean<br>
-                            > scanning environment...<br>
-                            > clearing footprints...
+                        <div class="form-group">
+                            <label>> Expected timeline</label>
+                            <input type="text" class="form-control" name="timeline">
                         </div>
-                    </div>
-                    <div class="work-info">
-                        <div class="work-meta">/ CYBERSECURITY TOOL</div>
-                        <h3 class="work-title">TraceXclean</h3>
-                        <p class="work-desc">A specialized command-line system analysis and cybersecurity simulation
-                            tool built for footprint analysis and automated cleanup routines.</p>
-
-                        <div class="work-details">
-                            <div class="detail-block">
-                                <h4>Challenge</h4>
-                                <p>Automating post-exploitation Linux environment analysis.</p>
-                            </div>
-                            <div class="detail-block">
-                                <h4>Solution</h4>
-                                <p>A lightweight, efficient CLI tool using modular Python scripts.</p>
-                            </div>
-                            <div class="detail-block">
-                                <h4>Technology</h4>
-                                <p>Python · Bash · Linux Shell</p>
-                            </div>
-                            <div class="detail-block">
-                                <h4>My Role</h4>
-                                <p>Backend Engineering · Collaboration</p>
-                            </div>
+                        <div class="form-group">
+                            <label>> What are you looking to build?</label>
+                            <textarea class="form-control" name="details"
+                                placeholder="Tell me about your idea, requirements, or the problem you're trying to solve."
+                                required></textarea>
                         </div>
-                    </div>
+                        <button type="submit" class="primary-cta"
+                            style="width: 100%; justify-content: center; margin-top: 1rem; cursor: pointer;">
+                            EXECUTE SEND_ENQUIRY
+                        </button>
+                    </form>
                 </div>
-
-                <!-- Project 3 -->
-                <div class="work-item reveal">
-                    <div class="work-image">
-                        <div
-                            style="font-family: var(--tech-font); font-size: 1.5rem; color: rgba(85, 166, 48, 0.4); text-align: center;">
-                            &lt;TripCalculator /&gt;<br>
-                            <span style="font-size: 0.8rem; color: rgba(85, 166, 48, 0.2);">ng build --prod</span>
-                        </div>
-                    </div>
-                    <div class="work-info">
-                        <div class="work-meta">/ WEB UTILITY</div>
-                        <h3 class="work-title">TheTripP_Angular</h3>
-                        <p class="work-desc">A lightweight, frontend-focused utility application designed as an
-                            interactive trip expense calculator.</p>
-
-                        <div class="work-details">
-                            <div class="detail-block">
-                                <h4>Challenge</h4>
-                                <p>Creating a seamless, intuitive UX for managing shared expenses.</p>
-                            </div>
-                            <div class="detail-block">
-                                <h4>Solution</h4>
-                                <p>A responsive single-page application built on Angular with dynamic bindings.</p>
-                            </div>
-                            <div class="detail-block">
-                                <h4>Technology</h4>
-                                <p>Angular · TypeScript · CSS</p>
-                            </div>
-                            <div class="detail-block">
-                                <h4>My Role</h4>
-                                <p>Frontend Architecture · UI/UX</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- MORE THAN JUST CODE -->
-        <section class="container reveal">
-            <h2 class="section-title">MORE THAN JUST CODE</h2>
-            <div class="philosophy-grid">
-                <div class="philosophy-item">
-                    <h3>THOUGHTFUL ARCHITECTURE</h3>
-                    <p>Built with maintainability, security and scalability in mind.</p>
-                </div>
-                <div class="philosophy-item">
-                    <h3>CLEAN INTERFACES</h3>
-                    <p>Software should be functional and pleasant to use.</p>
-                </div>
-                <div class="philosophy-item">
-                    <h3>CLEAR COMMUNICATION</h3>
-                    <p>You don’t need to be technical to work with me.</p>
-                </div>
-                <div class="philosophy-item">
-                    <h3>END-TO-END DEVELOPMENT</h3>
-                    <p>From the initial idea to deployment.</p>
-                </div>
-                <div class="philosophy-item" style="border-bottom: none;">
-                    <h3>BUILT AROUND YOUR NEEDS</h3>
-                    <p>No unnecessary features. No one-size-fits-all solutions.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- THE PERSON BEHIND THE CODE -->
-        <section class="container reveal">
-            <div class="person-card">
-                <h2
-                    style="font-size: 1.5rem; color: var(--accent); margin-bottom: 1.5rem; letter-spacing: 2px; text-transform: uppercase;">
-                    THE PERSON BEHIND THE CODE</h2>
-                <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Midhun Moorthiyedam</h3>
-                <p
-                    style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; font-weight: 300;">
-                    A software engineer with experience building web applications, backend systems, integrations and
-                    digital products, while also working in filmmaking and creative projects.
-                </p>
-                <a href="../" class="secondary-cta" style="border-bottom: 1px dashed var(--accent);">
-                    [ MORE ABOUT ME ]
-                </a>
-            </div>
-        </section>
-
-        <!-- FINAL CTA / PROJECT ENQUIRY -->
-        <section id="enquiry" class="container reveal" style="padding-bottom: 6rem;">
-            <div style="text-align: center;">
-                <h2
-                    style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem;">
-                    HAVE AN IDEA?</h2>
-                <h2
-                    style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--accent-glow); margin-bottom: 2rem; font-family: var(--tech-font);">
-                    LET’S BUILD IT.</h2>
-                <p
-                    style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 3rem; font-family: var(--tech-font);">
-                    You bring the problem.<br>I’ll help build the solution.</p>
-
-                <div
-                    style="display: flex; gap: 1.5rem; justify-content: center; align-items: center; margin-bottom: 3rem; font-family: var(--tech-font);">
-                    <a href="mailto:midhunmoorthiyedam@gmail.com" class="secondary-cta">Email</a>
-                    <span style="color: var(--accent);">//</span>
-                    <a href="https://wa.me/m_dh_n.raj" target="_blank" class="secondary-cta">WhatsApp</a>
-                    <span style="color: var(--accent);">//</span>
-                    <a href="https://github.com/MIDHUnRaj647" target="_blank" class="secondary-cta">GitHub</a>
-                </div>
-            </div>
-
-            <!-- Enquiry Form -->
-            <div class="enquiry-form">
-                <!-- Using FormSubmit for forwarding emails without backend -->
-                <form action="https://formsubmit.co/midhunmoorthiyedam@gmail.com" method="POST">
-                    <!-- Config for FormSubmit -->
-                    <input type="hidden" name="_subject" value="New Project Enquiry from Software Page">
-                    <input type="hidden" name="_next" value="https://www.midhunmoorthiyedam.in/software/">
-                    <input type="hidden" name="_captcha" value="false">
-
-                    <div class="form-group">
-                        <label>> Name</label>
-                        <input type="text" class="form-control" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label>> Email</label>
-                        <input type="email" class="form-control" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label>> Company / Organisation (optional)</label>
-                        <input type="text" class="form-control" name="company">
-                    </div>
-                    <div class="form-group">
-                        <label>> Type of project</label>
-                        <div class="select-wrap">
-                            <select class="form-control" name="project_type"
-                                style="appearance: none; padding-right: 2.5rem;">
-                                <option value="Website" style="color: #fff; background: #020502;">Website</option>
-                                <option value="Web Application" style="color: #fff; background: #020502;">Web
-                                    Application</option>
-                                <option value="Business Software" style="color: #fff; background: #020502;">Business
-                                    Software</option>
-                                <option value="E-commerce" style="color: #fff; background: #020502;">E-commerce</option>
-                                <option value="API / Backend" style="color: #fff; background: #020502;">API / Backend
-                                </option>
-                                <option value="AI Application" style="color: #fff; background: #020502;">AI Application
-                                </option>
-                                <option value="Automation" style="color: #fff; background: #020502;">Automation</option>
-                                <option value="Other" style="color: #fff; background: #020502;">Other</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>> Expected timeline</label>
-                        <input type="text" class="form-control" name="timeline">
-                    </div>
-                    <div class="form-group">
-                        <label>> What are you looking to build?</label>
-                        <textarea class="form-control" name="details"
-                            placeholder="Tell me about your idea, requirements, or the problem you're trying to solve."
-                            required></textarea>
-                    </div>
-                    <button type="submit" class="primary-cta"
-                        style="width: 100%; justify-content: center; margin-top: 1rem; cursor: pointer;">
-                        EXECUTE SEND_ENQUIRY
-                    </button>
-                </form>
-            </div>
-        </section>
+            </section>
 
     </main>
 

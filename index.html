@@ -52,7 +52,15 @@
 
             <div class="mode-toggle">
                 <a href="#" class="toggle-btn active">Portfolio</a>
-                <a href="software/index.html" class="toggle-btn">Software</a>
+                <a href="software/index.html" class="toggle-btn toggle-notify"
+                    aria-label="Explore Software & Digital Products section">
+                    <span class="toggle-shimmer" aria-hidden="true"></span>
+                    <span>Software</span>
+                    <span class="toggle-notify-indicator" aria-hidden="true">
+                        <span class="toggle-notify-ring"></span>
+                        <span class="toggle-notify-dot"></span>
+                    </span>
+                </a>
             </div>
 
             <div class="menu-toggle" id="mobile-menu">
@@ -202,6 +210,28 @@
         <section id="repositories" class="container reveal">
             <h2 class="section-title">GitHub Repository Showcase</h2>
             <div class="grid-2">
+                <!-- WeddingInvitation (Live) -->
+                <div class="glass-card film-card">
+                    <h3>WeddingInvitation</h3>
+                    <div class="role">Live Site · CSS, HTML, JavaScript</div>
+                    <div class="details">
+                        <p>A highly customized, animated event landing page utilizing heavy responsive CSS
+                            architectures.</p>
+                    </div>
+                    <div class="link-group">
+                        <a href="https://www.midhunmoorthiyedam.in/WeddingInvitation/" target="_blank"
+                            rel="noopener noreferrer" class="project-link">
+                            View Live Site
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
                 <!-- SreeRudram-CodeBase -->
                 <div class="glass-card film-card">
                     <h3>SreeRudram-CodeBase</h3>
@@ -229,16 +259,6 @@
                     <div class="details">
                         <p>A specialized command-line system analysis and cybersecurity simulation tool built for Linux
                             post-exploitation footprint analysis and automated cleanup routines.</p>
-                    </div>
-                </div>
-
-                <!-- WeddingInvitation -->
-                <div class="glass-card film-card">
-                    <h3>WeddingInvitation</h3>
-                    <div class="role">CSS, HTML, JavaScript</div>
-                    <div class="details">
-                        <p>A highly customized, animated event landing page utilizing heavy responsive CSS
-                            architectures.</p>
                     </div>
                 </div>
 
@@ -401,8 +421,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             if (window.initPortfolioMotion) {
                 window.initPortfolioMotion({ mode: 'portfolio' });
-            }
-        });
+           });
     </script>
 </body>
 
